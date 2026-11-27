@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Compass - Find Your Career Path</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #f4f6fb; color: #222; }
+header { background: #4f46e5; color: white; padding: 50px 20px; text-align: center; }
+header h1 { font-size: 42px; margin-bottom: 10px; }
+header p { font-size: 18px; opacity: 0.9; }
+.container { max-width: 900px; margin: -20px auto 40px; padding: 0 20px; }
+.card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 20px; }
+.card h2 { margin-bottom: 15px; color: #4f46e5; }
+input, select, button { width: 100%; padding: 14px; margin: 8px 0; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; }
+button { background: #4f46e5; color: white; border: none; cursor: pointer; font-weight: bold; }
+button:hover { background: #3730a3; }
+.result { background: #eef2ff; padding: 20px; border-radius: 12px; margin-top: 15px; display: none; }
+.jobs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px; }
+.job { background: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+.job span { font-size: 35px; }
+footer { text-align: center; padding: 20px; color: #888; }
+@media (max-width: 600px) { .jobs { grid-template-columns: 1fr; } header h1 { font-size: 30px; } }
+</style>
+</head>
+<body>
+<header>
+<h1>🧭 Career Compass</h1>
+<p>Find the career that fits YOU</p>
+</header>
+<div class="container">
+<div class="card">
+<h2>What do you enjoy most?</h2>
+<select id="interest">
+<option value="tech">Technology & Computers</option>
+<option value="art">Art & Creativity</option>
+<option value="business">Business & Money</option>
+<option value="health">Helping People / Health</option>
+<option value="science">Science & Research</option>
+</select>
+<input type="text" id="name" placeholder="Enter your name">
+<button onclick="findCareer()">Find My Career →</button>
+<div id="result" class="result"></div>
+</div>
+<h2 style="text-align:center; margin: 20px 0;">Popular Careers</h2>
+<div class="jobs">
+<div class="job"><span>💻</span><h3>Software Developer</h3><p>Build apps & websites</p></div>
+<div class="job"><span>🎨</span><h3>Graphic Designer</h3><p>Design & creativity</p></div>
+<div class="job"><span>📊</span><h3>Data Analyst</h3><p>Work with data</p></div>
+<div class="job"><span>🩺</span><h3>Nurse / Doctor</h3><p>Help & heal people</p></div>
+<div class="job"><span>💼</span><h3>Entrepreneur</h3><p>Start your business</p></div>
+<div class="job"><span>🔬</span><h3>Scientist</h3><p>Discover new things</p></div>
+</div>
+</div>
+<footer>Made with ❤️ by Sodiq - Career Compass 2026</footer>
+<script>
+function findCareer() {
+var interest = document.getElementById('interest').value;
+var name = document.getElementById('name').value || "Friend";
+var result = document.getElementById('result');
+var text = "";
+if (interest == "tech") text = "💻 " + name + ", you should explore Software Development, Cybersecurity or Data Science!";
+if (interest == "art") text = "🎨 " + name + ", you should explore Graphic Design, Photography or Content Creation!";
+if (interest == "business") text = "💼 " + name + ", you should explore Business Management, Marketing or Entrepreneurship!";
+if (interest == "health") text = "🩺 " + name + ", you should explore Nursing, Medicine or Psychology!";
+if (interest == "science") text = "🔬 " + name + ", you should explore Engineering, Research or Lab Science!";
+result.style.display = "block";
+result.innerHTML = "<h3>Your Result:</h3><p style='font-size:18px; margin-top:10px;'>" + text + "</p>";
+}
+</script>
+</body>
+</html>
