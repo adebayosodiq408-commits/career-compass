@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Compass - Find Your Future</title>
+<style>
+body{font-family:Arial;background:#f0f4ff;text-align:center;padding:20px}
+.card{background:white;max-width:500px;margin:auto;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+button{background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:8px;margin:5px;cursor:pointer;font-size:16px}
+select{padding:10px;width:90%;margin:10px;border-radius:8px;border:1px solid #ccc}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🧭 Career Compass</h1>
+<p>For Nigerian Students in SS3</p>
+<p><b>Where do I stand? What skills do I need? What next?</b></p>
+<div id="step1">
+<p>What subject do you love most?</p>
+<select id="subject">
+<option value="science">Science - Biology / Chemistry</option>
+<option value="tech">Maths / Computer / Physics</option>
+<option value="art">English / Art / Government</option>
+<option value="business">Commerce / Economics</option>
+</select><br>
+<p>What is your JAMB score range?</p>
+<select id="score">
+<option value="high">200 and above</option>
+<option value="mid">150 - 199</option>
+<option value="low">Below 150 / Not yet written</option>
+</select><br>
+<button onclick="showResult()">Find My Career →</button>
+</div>
+<div id="result" class="hidden">
+<h2 id="careerTitle"></h2>
+<p id="careerDesc"></p>
+<h3>✅ Skills You Need:</h3>
+<p id="skills"></p>
+<h3>🗺️ Your Roadmap - What Next:</h3>
+<p id="roadmap"></p>
+<button onclick="location.reload()">Try Again</button>
+</div>
+</div>
+<script>
+function showResult(){
+let s=document.getElementById('subject').value;
+let score=document.getElementById('score').value;
+let title="",desc="",skills="",road="";
+if(s=="science"){title="🩺 Doctor / Nurse / Pharmacist";desc="You love Science. You can help people and build a great career in health.";skills="Biology, Chemistry, Empathy, English";road="1. Focus on Biology + Chemistry for WAEC<br>2. Score 250+ in JAMB<br>3. Learn First Aid on YouTube<br>4. Apply to UNILAG / UI / OAU Medicine";}
+else if(s=="tech"){title="💻 Software Developer / Engineer";desc="You love Maths & Tech. Nigeria needs builders!";skills="Maths, Physics, Problem Solving, Coding";road="1. Learn HTML, CSS, JavaScript FREE<br>2. Build 3 small projects<br>3. Score 200+ in JAMB<br>4. Apply for Computer Science / Engineering";}
+else if(s=="art"){title="⚖️ Lawyer / Journalist / Designer";desc="You love words and people. You can lead and tell stories.";skills="English, Communication, Critical Thinking";road="1. Read 1 book per month<br>2. Join Debate / Press Club<br>3. Score 200+ in JAMB<br>4. Apply for Law / Mass Comm";}
+else{title="📈 Business Owner / Accountant";desc="You love money and business. You can build companies.";skills="Maths, Economics, Selling, Excel";road="1. Learn Excel + Business Maths<br>2. Sell something small to practice<br>3. Score 200+ in JAMB<br>4. Apply for Accounting / Business Admin";}
+if(score=="low") road += "<br><br><b>Note:</b> Your score is low now, but you can improve! Study 2hrs daily with past questions.";
+document.getElementById('step1').classList.add('hidden');
+document.getElementById('result').classList.remove('hidden');
+document.getElementById('careerTitle').innerHTML=title;
+document.getElementById('careerDesc').innerHTML=desc;
+document.getElementById('skills').innerHTML=skills;
+document.getElementById('roadmap').innerHTML=road;
+}
+</script>
+</body>
+</html>
