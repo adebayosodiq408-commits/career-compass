@@ -5,68 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Career Compass - Find Your Career Path</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
-body { background: #f4f6fb; color: #222; }
-header { background: #4f46e5; color: white; padding: 50px 20px; text-align: center; }
-header h1 { font-size: 42px; margin-bottom: 10px; }
-header p { font-size: 18px; opacity: 0.9; }
-.container { max-width: 900px; margin: -20px auto 40px; padding: 0 20px; }
-.card { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 20px; }
-.card h2 { margin-bottom: 15px; color: #4f46e5; }
-input, select, button { width: 100%; padding: 14px; margin: 8px 0; border-radius: 10px; border: 1px solid #ddd; font-size: 16px; }
-button { background: #4f46e5; color: white; border: none; cursor: pointer; font-weight: bold; }
-button:hover { background: #3730a3; }
-.result { background: #eef2ff; padding: 20px; border-radius: 12px; margin-top: 15px; display: none; }
-.jobs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px; }
-.job { background: white; padding: 20px; border-radius: 12px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
-.job span { font-size: 35px; }
-footer { text-align: center; padding: 20px; color: #888; }
-@media (max-width: 600px) { .jobs { grid-template-columns: 1fr; } header h1 { font-size: 30px; } }
+body{font-family:Arial,sans-serif;background:#f0f4ff;color:#222;margin:0}
+header{background:#4f46e5;color:white;padding:30px 20px;text-align:center}
+header h1{margin:0;font-size:32px} header p{opacity:.9}
+.container{max-width:800px;margin:20px auto;padding:0 15px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:20px}
+select,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #ddd;font-size:16px}
+button{background:#4f46e5;color:white;border:none;cursor:pointer;font-weight:bold}
+button:hover{background:#4338ca}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.job{background:#f8f7ff;padding:15px;border-radius:10px;border:1px solid #e5e7eb}
+.job b{color:#4f46e5}
+.skill{margin:8px 0} .bar{background:#e5e7eb;height:10px;border-radius:10px;overflow:hidden} .fill{height:10px;background:#4f46e5}
+.step{background:#eef2ff;padding:12px;border-radius:8px;margin:8px 0;border-left:4px solid #4f46e5}
+footer{text-align:center;color:#888;padding:20px}
+@media(max-width:600px){.jobs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>🧭 Career Compass</h1>
-<p>Find the career that fits YOU</p>
-</header>
+<header><h1>🧭 Career Compass</h1><p>AI-Powered Career Development - From Learning to Doing</p><p>Where do I stand? What skills do I need? What next?</p></header>
 <div class="container">
-<div class="card">
-<h2>What do you enjoy most?</h2>
+<div class="card"><h2>1. Where Do I Stand? - Quiz</h2><p>What do you enjoy most?</p>
 <select id="interest">
-<option value="tech">Technology & Computers</option>
-<option value="art">Art & Creativity</option>
-<option value="business">Business & Money</option>
-<option value="health">Helping People / Health</option>
-<option value="science">Science & Research</option>
+<option value="tech">Solving problems & building things</option>
+<option value="creative">Designing & creating</option>
+<option value="data">Numbers & patterns</option>
+<option value="people">Helping & talking to people</option>
 </select>
-<input type="text" id="name" placeholder="Enter your name">
-<button onclick="findCareer()">Find My Career →</button>
-<div id="result" class="result"></div>
+<p>What is your current level?</p>
+<select id="level">
+<option value="beginner">Beginner - Just starting</option>
+<option value="intermediate">Intermediate - I know basics</option>
+<option value="advanced">Advanced - I can build projects</option>
+</select>
+<button onclick="findCareer()">Find My Career Path →</button>
+<div id="result"></div></div>
+<div class="card"><h2>2. Popular Careers</h2><div class="jobs">
+<div class="job"><b>Software Developer</b><br>Build apps & websites<br>💰 High demand</div>
+<div class="job"><b>Data Analyst</b><br>Find insights in data<br>💰 High demand</div>
+<div class="job"><b>Graphic Designer</b><br>Design visuals & brands<br>🎨 Creative</div>
+<div class="job"><b>Digital Marketer</b><br>Grow businesses online<br>📈 Growing</div>
+</div></div>
+<div class="card"><h2>3. Your Personal Roadmap</h2><p>Take the quiz above to get your roadmap here.</p><div id="roadmap"></div></div>
 </div>
-<h2 style="text-align:center; margin: 20px 0;">Popular Careers</h2>
-<div class="jobs">
-<div class="job"><span>💻</span><h3>Software Developer</h3><p>Build apps & websites</p></div>
-<div class="job"><span>🎨</span><h3>Graphic Designer</h3><p>Design & creativity</p></div>
-<div class="job"><span>📊</span><h3>Data Analyst</h3><p>Work with data</p></div>
-<div class="job"><span>🩺</span><h3>Nurse / Doctor</h3><p>Help & heal people</p></div>
-<div class="job"><span>💼</span><h3>Entrepreneur</h3><p>Start your business</p></div>
-<div class="job"><span>🔬</span><h3>Scientist</h3><p>Discover new things</p></div>
-</div>
-</div>
-<footer>Made with ❤️ by Sodiq - Career Compass 2026</footer>
+<footer>Built for Unstop Hackathon | Career Compass 2026</footer>
 <script>
-function findCareer() {
-var interest = document.getElementById('interest').value;
-var name = document.getElementById('name').value || "Friend";
-var result = document.getElementById('result');
-var text = "";
-if (interest == "tech") text = "💻 " + name + ", you should explore Software Development, Cybersecurity or Data Science!";
-if (interest == "art") text = "🎨 " + name + ", you should explore Graphic Design, Photography or Content Creation!";
-if (interest == "business") text = "💼 " + name + ", you should explore Business Management, Marketing or Entrepreneurship!";
-if (interest == "health") text = "🩺 " + name + ", you should explore Nursing, Medicine or Psychology!";
-if (interest == "science") text = "🔬 " + name + ", you should explore Engineering, Research or Lab Science!";
-result.style.display = "block";
-result.innerHTML = "<h3>Your Result:</h3><p style='font-size:18px; margin-top:10px;'>" + text + "</p>";
+function findCareer(){
+let interest=document.getElementById('interest').value;
+let level=document.getElementById('level').value;
+let data={
+tech:{title:'Software Developer',skills:[['HTML & CSS',level=='beginner'?20:level=='intermediate'?60:90],['JavaScript',level=='beginner'?10:level=='intermediate'?50:85],['Python',level=='beginner'?5:level=='intermediate'?40:80]],steps:['Week 1-2: Learn HTML & CSS - Build 3 landing pages','Week 3-4: Learn JavaScript - Build a To-Do App','Week 5-8: Learn Python + Build 1 real project','Week 9-12: Build Portfolio + Apply for Internships']},
+creative:{title:'Graphic Designer',skills:[['Canva / Figma',level=='beginner'?30:level=='intermediate'?65:90],['Color & Layout',level=='beginner'?20:level=='intermediate'?55:85],['Portfolio',level=='beginner'?10:level=='intermediate'?40:75]],steps:['Week 1-2: Learn Canva & Figma basics','Week 3-4: Design 5 posters & logos','Week 5-8: Build a portfolio on Behance','Week 9-12: Take 2 freelance projects']},
+data:{title:'Data Analyst',skills:[['Excel',level=='beginner'?25:level=='intermediate'?60:90],['SQL',level=='beginner'?10:level=='intermediate'?45:80],['Python',level=='beginner'?5:level=='intermediate'?35:75]],steps:['Week 1-2: Master Excel & Google Sheets','Week 3-4: Learn SQL - Analyze 2 datasets','Week 5-8: Learn Python for Data','Week 9-12: Build 3 data projects for portfolio']},
+people:{title:'Digital Marketer',skills:[['Social Media',level=='beginner'?40:level=='intermediate'?70:90],['Content Creation',level=='beginner'?30:level=='intermediate'?60:85],['Analytics',level=='beginner'?10:level=='intermediate'?45:75]],steps:['Week 1-2: Learn Instagram & Content basics','Week 3-4: Create content for 30 days','Week 5-8: Learn Ads & SEO','Week 9-12: Manage a real small business page']}
+};
+let c=data[interest];
+let html=`<h3>🎯 Your Match: ${c.title}</h3><p>Your Level: <b>${level}</b></p><h4>Your Skills Gap:</h4>`;
+c.skills.forEach(s=>{html+=`<div class="skill">${s[0]} - ${s[1]}%<div class="bar"><div class="fill" style="width:${s[1]}%"></div></div>${s[1]<50?'⚠️ <small>You need to learn this</small>':'✅ <small>Good!</small>'}</div>`});
+document.getElementById('result').innerHTML=html;
+let r=`<h3>🗺️ Roadmap for ${c.title}</h3>`; c.steps.forEach(st=>{r+=`<div class="step">${st}</div>`});
+r+=`<p><b>Next Action:</b> Start Week 1 today. Don't just learn - build!</p>`;
+document.getElementById('roadmap').innerHTML=r;
 }
 </script>
 </body>
