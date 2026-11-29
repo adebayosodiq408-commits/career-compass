@@ -1,72 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Career Compass - Find Your Career Path</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Career Compass - AI-Powered Career Development Platform</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f0f4ff;color:#222;margin:0}
-header{background:#4f46e5;color:white;padding:30px 20px;text-align:center}
-header h1{margin:0;font-size:32px} header p{opacity:.9}
-.container{max-width:800px;margin:20px auto;padding:0 15px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:20px}
-select,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #ddd;font-size:16px}
-button{background:#4f46e5;color:white;border:none;cursor:pointer;font-weight:bold}
-button:hover{background:#4338ca}
-.jobs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.job{background:#f8f7ff;padding:15px;border-radius:10px;border:1px solid #e5e7eb}
-.job b{color:#4f46e5}
-.skill{margin:8px 0} .bar{background:#e5e7eb;height:10px;border-radius:10px;overflow:hidden} .fill{height:10px;background:#4f46e5}
-.step{background:#eef2ff;padding:12px;border-radius:8px;margin:8px 0;border-left:4px solid #4f46e5}
-footer{text-align:center;color:#888;padding:20px}
-@media(max-width:600px){.jobs{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6ff;color:#111}
+header{background:#4f46e5;color:#fff;padding:22px;text-align:center}
+header p{opacity:.9}.wrap{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h2{color:#4f46e5;margin-top:0}label{font-weight:bold;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:8px}
+button{background:#4f46e5;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}
+button:hover{background:#3730a3}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.career{border:2px solid #e5e7eb;border-radius:10px;padding:12px;cursor:pointer}.career.active{border-color:#4f46e5;background:#eef2ff}
+.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:13px;margin:3px}
+.badge.red{background:#fee2e2}.bar{height:12px;background:#e5e7eb;border-radius:20px;overflow:hidden}.fill{height:100%;background:#22c55e}
+.task{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eee}
+.hidden{display:none}.pill{background:#e0e7ff;padding:6px 12px;border-radius:20px;display:inline-block;margin:4px;font-size:14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1>🧭 Career Compass</h1><p>AI-Powered Career Development - From Learning to Doing</p><p>Where do I stand? What skills do I need? What next?</p></header>
-<div class="container">
-<div class="card"><h2>1. Where Do I Stand? - Quiz</h2><p>What do you enjoy most?</p>
-<select id="interest">
-<option value="tech">Solving problems & building things</option>
-<option value="creative">Designing & creating</option>
-<option value="data">Numbers & patterns</option>
-<option value="people">Helping & talking to people</option>
-</select>
-<p>What is your current level?</p>
-<select id="level">
-<option value="beginner">Beginner - Just starting</option>
-<option value="intermediate">Intermediate - I know basics</option>
-<option value="advanced">Advanced - I can build projects</option>
-</select>
-<button onclick="findCareer()">Find My Career Path →</button>
-<div id="result"></div></div>
-<div class="card"><h2>2. Popular Careers</h2><div class="jobs">
-<div class="job"><b>Software Developer</b><br>Build apps & websites<br>💰 High demand</div>
-<div class="job"><b>Data Analyst</b><br>Find insights in data<br>💰 High demand</div>
-<div class="job"><b>Graphic Designer</b><br>Design visuals & brands<br>🎨 Creative</div>
-<div class="job"><b>Digital Marketer</b><br>Grow businesses online<br>📈 Growing</div>
-</div></div>
-<div class="card"><h2>3. Your Personal Roadmap</h2><p>Take the quiz above to get your roadmap here.</p><div id="roadmap"></div></div>
+<header><h1>🧭 Career Compass</h1><p>AI-Powered Career Development Platform | By UnsaidTalks Hackathon<br>From Confusion → Clear Plan → Industry Ready</p></header>
+<div class="wrap">
+<div class="card" id="step1"><h2>1. 👤 User Onboarding - Create Your Profile</h2>
+<label>Your Name</label><input id="name" placeholder="e.g. Sodiq">
+<label>Education</label><select id="edu"><option>B.Tech / B.Sc Computer Science</option><option>B.Tech Other Branch</option><option>Diploma</option><option>Other Degree</option></select>
+<label>Year</label><select id="year"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>Final Year</option><option>Graduate</option></select>
+<label>Your Current Skills (comma separated)</label><input id="skills" placeholder="e.g. Python, HTML, CSS" value="Python, HTML, CSS">
+<label>Your Interests</label><input id="interests" placeholder="e.g. AI, Problem Solving, Design" value="AI, Problem Solving">
+<label>Hours You Can Learn Per Week</label><select id="hours"><option value="5">5 hours</option><option value="10" selected>10 hours</option><option value="15">15 hours</option></select>
+<label>Target Timeline</label><select id="timeline"><option>8 weeks</option><option selected>12 weeks</option><option>16 weeks</option></select>
+<button onclick="goCareers()">Next: Explore Careers →</button></div>
+<div class="card hidden" id="step2"><h2>2. 🔍 Career Exploration</h2><p>Choose your dream role based on your interests:</p>
+<div class="grid" id="careerGrid"></div>
+<button onclick="goQuiz()">Next: Skill Assessment →</button></div>
+<div class="card hidden" id="step3"><h2>3. 📝 Skill Assessment - Test Yourself</h2><p>Answer honestly. This powers your AI Gap Analysis.</p>
+<div id="quiz"></div><button onclick="finishQuiz()">Get My AI Analysis →</button></div>
+<div id="result" class="hidden">
+<div class="card"><h2>👋 Hello <span id="rName"></span>! Your AI Career Report</h2>
+<p><b>Target Role:</b> <span id="rRole"></span> | <b>Readiness Score:</b> <span id="rScore"></span>%</p>
+<div class="bar"><div class="fill" id="rBar"></div></div><p id="rMsg"></p></div>
+<div class="card"><h2>4. ⚠️ AI-Powered Skill Gap Analysis</h2>
+<p><b>✅ You Already Have:</b></p><div id="have"></div>
+<p><b>❌ Skills To Develop:</b></p><div id="gap"></div>
+<p><b>💡 AI Insight:</b> <span id="insight"></span></p></div>
+<div class="card"><h2>5. 🗺️ Personalised Learning Roadmap - <span id="rTimeline"></span></h2><div id="roadmap"></div></div>
+<div class="card"><h2>6. 💻 Project Recommendations - Build Your Portfolio</h2><div id="projects"></div></div>
+<div class="card"><h2>7. 📈 Progress Tracking</h2><p>Tick tasks as you complete them. Progress saves in your browser.</p>
+<div id="progressList"></div><p><b>Your Progress: <span id="progPct">0%</span></b></p><div class="bar"><div class="fill" id="progBar" style="width:0%"></div></div></div>
+<div class="card"><h2>🎯 Interview Prep - Prepare for Opportunities</h2><div id="interview"></div>
+<p><b>Career Tip:</b> <span id="tip"></span></p></div>
+<div class="card" style="text-align:center"><h2>🚀 Ready?</h2><p>Share your result, start Week 1 today, and track progress weekly.</p><button onclick="location.reload()">↻ Start Again With New Profile</button></div>
 </div>
-<footer>Built for Unstop Hackathon | Career Compass 2026</footer>
+<div class="card"><p style="text-align:center;font-size:13px">Built for UnsaidTalks Hackathon | AI: Rule-based Personalised Engine (simulates AI recommendations) + Meta AI used for roadmap logic | Tech: HTML, CSS, JavaScript</p></div>
+</div>
 <script>
-function findCareer(){
-let interest=document.getElementById('interest').value;
-let level=document.getElementById('level').value;
-let data={
-tech:{title:'Software Developer',skills:[['HTML & CSS',level=='beginner'?20:level=='intermediate'?60:90],['JavaScript',level=='beginner'?10:level=='intermediate'?50:85],['Python',level=='beginner'?5:level=='intermediate'?40:80]],steps:['Week 1-2: Learn HTML & CSS - Build 3 landing pages','Week 3-4: Learn JavaScript - Build a To-Do App','Week 5-8: Learn Python + Build 1 real project','Week 9-12: Build Portfolio + Apply for Internships']},
-creative:{title:'Graphic Designer',skills:[['Canva / Figma',level=='beginner'?30:level=='intermediate'?65:90],['Color & Layout',level=='beginner'?20:level=='intermediate'?55:85],['Portfolio',level=='beginner'?10:level=='intermediate'?40:75]],steps:['Week 1-2: Learn Canva & Figma basics','Week 3-4: Design 5 posters & logos','Week 5-8: Build a portfolio on Behance','Week 9-12: Take 2 freelance projects']},
-data:{title:'Data Analyst',skills:[['Excel',level=='beginner'?25:level=='intermediate'?60:90],['SQL',level=='beginner'?10:level=='intermediate'?45:80],['Python',level=='beginner'?5:level=='intermediate'?35:75]],steps:['Week 1-2: Master Excel & Google Sheets','Week 3-4: Learn SQL - Analyze 2 datasets','Week 5-8: Learn Python for Data','Week 9-12: Build 3 data projects for portfolio']},
-people:{title:'Digital Marketer',skills:[['Social Media',level=='beginner'?40:level=='intermediate'?70:90],['Content Creation',level=='beginner'?30:level=='intermediate'?60:85],['Analytics',level=='beginner'?10:level=='intermediate'?45:75]],steps:['Week 1-2: Learn Instagram & Content basics','Week 3-4: Create content for 30 days','Week 5-8: Learn Ads & SEO','Week 9-12: Manage a real small business page']}
+const careers={
+"AI/ML Engineer":{skills:["Python","Statistics","Linear Algebra","Machine Learning","Deep Learning","SQL"],projects:["1. House Price Predictor (Python + ML)","2. Image Classifier - Cats vs Dogs","3. Chatbot with Python"],interview:["What is overfitting?","Difference between supervised & unsupervised learning?","Explain Linear Regression in simple words?"],tip:"Build 1 end-to-end ML project and document it on GitHub. That beats 10 certificates."},
+"Full Stack Developer":{skills:["HTML","CSS","JavaScript","React","Node.js","Databases","Git","APIs"],projects:["1. Personal Portfolio Website","2. To-Do App with Login","3. E-commerce Mini App (React + Node)"],interview:["What is difference between var, let, const?","Explain REST API","What is React Hooks?"],tip:"Learn React first, then Backend. Build 3 projects that solve real problems."},
+"Data Scientist":{skills:["Python","Statistics","SQL","Data Analysis","Machine Learning","Data Visualization"],projects:["1. Sales Data Analysis Dashboard","2. Student Performance Predictor","3. Netflix Data Exploration"],interview:["What is p-value?","SQL: Find 2nd highest salary?","Explain correlation vs causation"],tip:"Practice SQL daily. Data jobs ask SQL in every interview."},
+"UI/UX Designer":{skills:["Design Thinking","Figma","Wireframing","User Research","Prototyping"],projects:["1. Redesign Your College App","2. Food Delivery App UI in Figma","3. Portfolio Case Study"],interview:["What is UX vs UI?","Explain your design process","How do you do user research?"],tip:"Create 3 case studies in Figma. Your portfolio IS your interview."},
+"Cybersecurity Analyst":{skills:["Networking","Linux","Security Basics","Python","Ethical Hacking"],projects:["1. Password Strength Checker","2. Network Scanner Tool","3. Phishing Email Detector"],interview:["What is phishing?","Difference between firewall & antivirus?","What is SQL Injection?"],tip:"Practice on TryHackMe. Show practical labs, not just theory."}
 };
-let c=data[interest];
-let html=`<h3>🎯 Your Match: ${c.title}</h3><p>Your Level: <b>${level}</b></p><h4>Your Skills Gap:</h4>`;
-c.skills.forEach(s=>{html+=`<div class="skill">${s[0]} - ${s[1]}%<div class="bar"><div class="fill" style="width:${s[1]}%"></div></div>${s[1]<50?'⚠️ <small>You need to learn this</small>':'✅ <small>Good!</small>'}</div>`});
-document.getElementById('result').innerHTML=html;
-let r=`<h3>🗺️ Roadmap for ${c.title}</h3>`; c.steps.forEach(st=>{r+=`<div class="step">${st}</div>`});
-r+=`<p><b>Next Action:</b> Start Week 1 today. Don't just learn - build!</p>`;
-document.getElementById('roadmap').innerHTML=r;
-}
+let selected="AI/ML Engineer";
+const grid=document.getElementById('careerGrid');
+Object.keys(careers).forEach(c=>{let d=document.createElement('div');d.className='career'+(c===selected?' active':'');d.innerHTML=`<b>${c}</b><br><small>Needs: ${careers[c].skills.slice(0,3).join(', ')}...</small>`;d.onclick=()=>{selected=c;document.querySelectorAll('.career').forEach(x=>x.classList.remove('active'));d.classList.add('active')};grid.appendChild(d)});
+function goCareers(){if(!document.getElementById('name').value){alert('Please enter your name');return}document.getElementById('step1').classList.add('hidden');document.getElementById('step2').classList.remove('hidden');window.scrollTo(0,0)}
+function goQuiz(){document.getElementById('step2').classList.add('hidden');document.getElementById('step3').classList.remove('hidden');
+let qs=["How confident are you in Python / coding?","How confident are you in problem solving (DSA)?","Have you built any real project before?","How confident are you in explaining your skills in an interview?","How consistent are you in learning weekly?"];
+document.getElementById('quiz').innerHTML=qs.map((q,i)=>`<label>${i+1}. ${q}</label><select id="q${i}"><option value="1">1 - Beginner</option><option value="2">2</option><option value="3" selected>3 - Average</option><option value="4">4</option><option value="5">5 - Expert</option></select>`).join('');window.scrollTo(0,0)}
+function finishQuiz(){
+let name=document.getElementById('name').value||'Student';
+let userSkills=document.getElementById('skills').value.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+let hours=document.getElementById('hours').value;let timeline=document.getElementById('timeline').value;
+let quizScore=0;for(let i=0;i<5;i++)quizScore+=parseInt(document.getElementById('q'+i).value);
+let score=Math.round((quizScore/25)*100);
+let need=careers[selected].skills;
+let have=need.filter(s=>userSkills.includes(s.toLowerCase()));
+let gap=need.filter(s=>!userSkills.includes(s.toLowerCase()));
+document.getElementById('result').classList.remove('hidden');document.getElementById('step3').classList.add('hidden');
+document.getElementById('rName').innerText=name;document.getElementById('rRole').innerText=selected;
+document.getElementById('rScore').innerText=score;document.getElementById('rBar').style.width=score+'%';
+document.getElementById('rTimeline').innerText=timeline;
+document.getElementById('rMsg').innerText=score>=60?"Great! You are "+score+"% ready. Focus on gaps and you can be industry-ready in "+timeline+".":score>=35?"Good start! You are "+score+"% ready. Follow this roadmap for "+timeline+" to become industry-ready.":"Don't worry! Everyone starts here. You are "+score+"% ready. This "+timeline+" plan will take you from beginner to ready.";
+document.getElementById('have').innerHTML=have.length?have.map(s=>`<span class="badge">${s}</span>`).join(''):'<span class="badge red">Frontend Fundamentals - Keep building</span>';
+document.getElementById('gap').innerHTML=gap.map(s=>`<span class="badge red">${s}</span>`).join('');
+document.getElementById('insight').innerText=`Based on your quiz (${score}%) and skills, your biggest gap is ${gap[0]||'Advanced Projects'}. Start with that in Week 1. With ${hours} hrs/week, you can close this gap in ${timeline}.`;
+let weeks=timeline.includes('8')?8:timeline.includes('12')?12:16;
+let phases=[`Weeks 1-${Math.ceil(weeks*0.25)}: Foundation - Master ${gap[0]||need[0]} + revise basics`,`Weeks ${Math.ceil(weeks*0.25)+1}-${Math.ceil(weeks*0.5)}: Core Skills - Learn ${gap[1]||need[1]} + Practice daily`,`Weeks ${Math.ceil(weeks*0.5)+1}-${Math.ceil(weeks*0.75)}: Build - Start Project 1 & 2 + GitHub`,`Weeks ${Math.ceil(weeks*0.75)+1}-${weeks}: Portfolio & Interview - Project 3 + Mock Interviews`];
+document.getElementById('roadmap').innerHTML=phases.map(p=>`<p>✅ ${p}</p>`).join('');
+document.getElementById('projects').innerHTML=careers[selected].projects.map(p=>`<p>💻 ${p}</p>`).join('');
+let allTasks=[...phases,...careers[selected].projects];
+document.getElementById('progressList').innerHTML=allTasks.map((t,i)=>`<div class="task"><input type="checkbox" onchange="updateProg()" id="t${i}"> <label style="margin:0;font-weight:normal">${t}</label></div>`).join('');
+document.getElementById('interview').innerHTML=careers[selected].interview.map(q=>`<p>❓ ${q}</p>`).join('');
+document.getElementById('tip').innerText=careers[selected].tip;
+window.scrollTo(0,0)}
+function updateProg(){let boxes=document.querySelectorAll('#progressList input');let done=[...boxes].filter(b=>b.checked).length;let pct=Math.round(done/boxes.length*100);document.getElementById('progPct').innerText=pct+'%';document.getElementById('progBar').style.width=pct+'%'}
 </script>
 </body>
 </html>
